@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    height: 100vh;
+    background-color: aqua;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    
+}
+
+/* BULUTLAR */
+.container .cloud {
+    width: 300px;
+    height: 100px;
+    background-color: white;
+    position: absolute;
+    top: 100px;
+    left: -30px;
+    border-radius: 50px;
+
+    animation-name: animat;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.container .cloud::after {
+    width: 150px;
+    height: 150px;
+    background-color: white;
+    border-radius: 50%;
+    content: "";
+    position: absolute;
+    top: -70px;
+    left: 30px;
+}
+
+.container .cloud::before {
+    width: 120px;
+    height: 120px;
+    background-color: white;
+    border-radius: 50%;
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: 120px;
+}
+
+/* 2-BULUT */
+.container .cloud:nth-child(2) {
+    top: 200px;
+    animation-name: animat;
+    animation-duration: 14s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+
+/* 3-BULUT */
+.container .cloud:nth-child(3) {
+    top: 300px;
+    animation-name: animat;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-delay: 3s;
+}
+
+/* BULUT HARAKATI */
+@keyframes animat {
+    0% {
+        left: -30%;
+    }
+
+    100% {
+        left: 120%;
+    }
+}
+
+/* TOG'LAR */
+.container .mountains {
+    width: 100%;
+    height: 300px;
+    z-index: 1;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+    top: 100px;
+}
+
+.container .mountains .mountain {
+    width: 400px;
+    height: 400px;
+    background-color:blue;
+    transform: rotate(45deg);
+}
+
+.container .mountains .mountain:nth-child(2) {
+    width: 650px;
+    height: 650px;
+
+}
+
+
+/* QUYOSH */
+.sun {
+    width: 150px;
+    height: 150px;
+    background-color: yellow;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    animation-name: sun;
+    animation-duration: 10s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* QUYOSH HARAKATI */
+@keyframes sun {
+    0% {
+        top: 90%;
+    }
+
+    100% {
+        top: -20%;
+    }
+}
